@@ -1,28 +1,20 @@
-import threading   # importing the threading module
-import time        # importing the time module
+import threading
+import time
 
-# function to run for the first thread
 def print_1():
-    # print starting of the current Thread name
-    print("Starting of a thread:", threading.current_thread().name)
-
-    # suspends execution of the current thread for 0.02 seconds
+    print("starting a thread",threading.current_thread().name)
+    
     time.sleep(0.02)
-
-    print("Finishing of a thread:", threading.current_thread().name)
-
-# function to run for the second thread
+    
+    print("finishing a thread",threading.current_thread().name)
+    
 def print_2():
-    # print starting of the current Thread name
-    print("Starting of a thread:", threading.current_thread().name)
+        print("starting a thread",threading.current_thread().name)
+             
+        print("finishing a thread",threading.current_thread().name)
+        
+a=threading.Thread(target=print_1, name="thread1") 
+b=threading.Thread(target=print_2, name="thread2") 
 
-    # print finishing of the current Thread name
-    print("Finishing of a thread:", threading.current_thread().name)
-
-# creating threads
-a = threading.Thread(target=print_1, name="Thread-1")
-b = threading.Thread(target=print_2, name="Thread-2")
-
-# starting the threads
-a.start()  
+a.start()
 b.start()
